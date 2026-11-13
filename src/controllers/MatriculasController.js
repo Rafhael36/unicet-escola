@@ -1,7 +1,8 @@
 const db = require('../database/db');
 
 class MatriculasController {
-  // Listar Todos
+  // #swagger.tags = ['Matriculas']
+  // #swagger.summary = 'Lista todas as matriculas cadastradas'
   static listarTodos(req, res) {
     db.all("SELECT * FROM matriculas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -9,7 +10,8 @@ class MatriculasController {
     });
   }
 
-  // Listar por ID
+  // #swagger.tags = ['Matriculas']
+  // #swagger.summary = 'Lista por id de todas as matriculas cadastradas'
   static listarPorId(req, res) {
     const { id } = req.params;
     db.get("SELECT * FROM matriculas WHERE id = ?", [id], (err, row) => {
@@ -19,7 +21,8 @@ class MatriculasController {
     });
   }
 
-  // Salvar Matriculas
+  // #swagger.tags = ['Matriculas']
+  // #swagger.summary = 'Salvar a lista de todas as matriculas cadastradas'
   static salvar(req, res) {
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status} = req.body;
     if (!estudante_id || !curso_id) {
@@ -42,7 +45,8 @@ class MatriculasController {
     });
   }
 
-  // Editar Matriculas
+  // #swagger.tags = ['Matriculas']
+  // #swagger.summary = 'Editar a lista de todas as matriculas cadastradas'
   static editar(req, res) {
     const { id } = req.params;
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status} = req.body;
@@ -55,7 +59,8 @@ class MatriculasController {
     });
   }
 
-  // Deletar Matriculas
+  // #swagger.tags = ['Matriculas']
+  // #swagger.summary = 'Deletar a lista de todas as matriculas cadastradas'
   static deletar(req, res) {
     const { id } = req.params;
     db.run("DELETE FROM matriculas WHERE id = ?", [id], function(err) {

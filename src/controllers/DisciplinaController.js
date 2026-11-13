@@ -1,7 +1,8 @@
 const db = require('../database/db');
 
 class DisciplinaController {
-  // Listar Todos
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Lista de todas as disciplinas cadastradas'
   static listarTodos(req, res) {
     db.all("SELECT * FROM disciplina", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -9,7 +10,8 @@ class DisciplinaController {
     });
   }
 
-  // Listar por ID
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Lista de id todas as disciplinas cadastradas'
   static listarPorId(req, res) {
     const { id } = req.params;
     db.get("SELECT * FROM disciplina WHERE id = ?", [id], (err, row) => {
@@ -19,7 +21,8 @@ class DisciplinaController {
     });
   }
 
-  // Salvar Disciplina
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Salvar a lista de todas as disciplinas cadastradas'
   static salvar(req, res) {
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
     if (!nome || !codigo) {
@@ -41,7 +44,8 @@ class DisciplinaController {
     });
   }
 
-  // Editar Disciplina
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Editar a lista de todas as disciplinas cadastradas'
   static editar(req, res) {
     const { id } = req.params;
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
@@ -54,7 +58,8 @@ class DisciplinaController {
     });
   }
 
-  // Deletar Disciplina
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Deletar a lista de todas as disciplinas cadastradas'
   static deletar(req, res) {
     const { id } = req.params;
     db.run("DELETE FROM disciplina WHERE id = ?", [id], function(err) {
