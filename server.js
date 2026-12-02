@@ -8,6 +8,8 @@ const disciplinaRoutes = require('./src/routes/disciplinaRoutes');
 const matriculasRoutes = require('./src/routes/matriculasRoutes');
 const professorRoutes = require('./src/routes/professorRoutes');
 const notaRoutes = require('./src/routes/notaRoutes');
+const turmaRoutes = require('./src/routes/turmaRoutes');
+const frequenciaRoutes = require('./src/routes/frequenciaRoutes');
 
 const app = express();
 const PORT = 3000;
@@ -22,7 +24,8 @@ app.use('/disciplina', disciplinaRoutes);
 app.use('/matriculas', matriculasRoutes);
 app.use('/professores', professorRoutes);
 app.use('/notas', notaRoutes);
-
+app.use('/turmas', turmaRoutes);
+app.use('/frequencias', frequenciaRoutes);
 
 app.listen(PORT, () =>{
     console.log(`Servidor rodando em http://localhost:${PORT}`);
