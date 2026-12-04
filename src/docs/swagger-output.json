@@ -13,6 +13,10 @@
   "paths": {
     "/estudantes/estudante": {
       "get": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Lista todos os estudantes cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -24,6 +28,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Salvar a lista de todos os estudantes cadastrados",
         "description": "",
         "parameters": [
           {
@@ -60,6 +68,10 @@
     },
     "/estudantes/estudante/{id}": {
       "get": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Lista por id de todos os estudantes cadastrados",
         "description": "",
         "parameters": [
           {
@@ -82,6 +94,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Editar a lista de todos os estudantes cadastrados",
         "description": "",
         "parameters": [
           {
@@ -122,6 +138,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Deletar a lista de todos os estudantes cadastrados",
         "description": "",
         "parameters": [
           {
@@ -146,6 +166,10 @@
     },
     "/cursos/": {
       "get": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Lista todos os cursos cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -157,6 +181,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Salvar cursos cadastrados",
         "description": "",
         "parameters": [
           {
@@ -193,6 +221,10 @@
     },
     "/cursos/{id}": {
       "get": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Lista o curso por id",
         "description": "",
         "parameters": [
           {
@@ -215,6 +247,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Editar os cursos cadastrados",
         "description": "",
         "parameters": [
           {
@@ -255,6 +291,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Deletar os cursos cadastrados",
         "description": "",
         "parameters": [
           {
@@ -279,6 +319,10 @@
     },
     "/disciplina/": {
       "get": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Lista de todas as disciplinas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -290,6 +334,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Salvar a lista de todas as disciplinas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -329,6 +377,10 @@
     },
     "/disciplina/{id}": {
       "get": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Lista de id todas as disciplinas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -351,6 +403,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Editar a lista de todas as disciplinas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -394,6 +450,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Deletar a lista de todas as disciplinas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -418,6 +478,10 @@
     },
     "/matriculas/": {
       "get": {
+        "tags": [
+          "Matriculas"
+        ],
+        "summary": "Lista todas as matriculas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -429,6 +493,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Matriculas"
+        ],
+        "summary": "Salvar a lista de todas as matriculas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -471,6 +539,10 @@
     },
     "/matriculas/{id}": {
       "get": {
+        "tags": [
+          "Matriculas"
+        ],
+        "summary": "Lista por id de todas as matriculas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -493,6 +565,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Matriculas"
+        ],
+        "summary": "Editar a lista de todas as matriculas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -539,6 +615,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Matriculas"
+        ],
+        "summary": "Deletar a lista de todas as matriculas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -563,6 +643,10 @@
     },
     "/professores/": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Lista todos os professores cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -574,6 +658,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Salvar a lista de todos os professores cadastrados",
         "description": "",
         "parameters": [
           {
@@ -613,6 +701,10 @@
     },
     "/professores/{id}": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Lista todos os professores por id",
         "description": "",
         "parameters": [
           {
@@ -635,6 +727,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Editar a lista de todos os professores cadastrados",
         "description": "",
         "parameters": [
           {
@@ -678,6 +774,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Deletar a lista de todos os professores cadastrados",
         "description": "",
         "parameters": [
           {
@@ -702,6 +802,10 @@
     },
     "/notas/": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Lista todas as notas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -713,6 +817,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Salvar a lista de todas as notas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -755,6 +863,10 @@
     },
     "/notas/{id}": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Lista por id de todas as notas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -777,6 +889,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Editar a lista de todas as notas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -823,6 +939,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Deletar a lista de todas as notas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -847,6 +967,10 @@
     },
     "/turmas/": {
       "get": {
+        "tags": [
+          "Turma"
+        ],
+        "summary": "Lista todas as Turmas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -858,6 +982,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Turma"
+        ],
+        "summary": "Salvar turmas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -900,6 +1028,10 @@
     },
     "/turmas/{id}": {
       "get": {
+        "tags": [
+          "Turma"
+        ],
+        "summary": "Lista a turma por id",
         "description": "",
         "parameters": [
           {
@@ -922,6 +1054,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Turma"
+        ],
+        "summary": "Editar as turmas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -968,6 +1104,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Turma"
+        ],
+        "summary": "Deletar as turmas cadastradas",
         "description": "",
         "parameters": [
           {
@@ -992,6 +1132,10 @@
     },
     "/frequencias/": {
       "get": {
+        "tags": [
+          "Frequencia"
+        ],
+        "summary": "Lista todas as frequencias cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -1003,6 +1147,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Frequencia"
+        ],
+        "summary": "Salvar frequencias cadastradas",
         "description": "",
         "parameters": [
           {
@@ -1042,6 +1190,10 @@
     },
     "/frequencias/{id}": {
       "get": {
+        "tags": [
+          "Frequencia"
+        ],
+        "summary": "Lista a frequencia por id",
         "description": "",
         "parameters": [
           {
@@ -1064,6 +1216,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Frequencia"
+        ],
+        "summary": "Editar as Frequencias cadastradas",
         "description": "",
         "parameters": [
           {
@@ -1107,6 +1263,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Frequencia"
+        ],
+        "summary": "Deletar as frequencias cadastradas",
         "description": "",
         "parameters": [
           {
@@ -1131,6 +1291,10 @@
     },
     "/projetos/": {
       "get": {
+        "tags": [
+          "Projetos"
+        ],
+        "summary": "Lista todos os projetos cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -1142,6 +1306,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Projetos"
+        ],
+        "summary": "Salvar projetos cadastrados",
         "description": "",
         "parameters": [
           {
@@ -1184,6 +1352,10 @@
     },
     "/projetos/{id}": {
       "get": {
+        "tags": [
+          "Projetos"
+        ],
+        "summary": "Lista os projetos por id",
         "description": "",
         "parameters": [
           {
@@ -1206,6 +1378,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Projetos"
+        ],
+        "summary": "Editar os projetos cadastrados",
         "description": "",
         "parameters": [
           {
@@ -1252,6 +1428,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Projetos"
+        ],
+        "summary": "Deletar os projetos cadastrados",
         "description": "",
         "parameters": [
           {

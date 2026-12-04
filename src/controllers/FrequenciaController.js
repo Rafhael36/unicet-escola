@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class FrequenciaController {
-   // #swagger.tags = ['Frequencia']
-  // #swagger.summary = 'Lista todas as frequencias cadastradas'
+   
   static listarTodos(req, res) {
+    // #swagger.tags = ['Frequencia']
+    // #swagger.summary = 'Lista todas as frequencias cadastradas'
     db.all("SELECT * FROM Frequencias", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Frequencia']
-  // #swagger.summary = 'Lista a frequencia por id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Frequencia']
+    // #swagger.summary = 'Lista a frequencia por id'
     const { id } = req.params;
     db.get("SELECT * FROM Frequencias WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['Frequencia']
-  // #swagger.summary = 'Salvar frequencias cadastradas'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Frequencia']
+    // #swagger.summary = 'Salvar frequencias cadastradas'
     const { matricula_id, turma_id, dataAula, presente } = req.body;
     if (!matricula_id || !turma_id) {
       return res.status(400).json({ erro: "Nome e turma_id são obrigatórios." });
@@ -44,9 +47,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['Frequencia']
-  // #swagger.summary = 'Editar as Frequencias cadastradas'
+  
   static editar(req, res) {
+    // #swagger.tags = ['Frequencia']
+    // #swagger.summary = 'Editar as Frequencias cadastradas'
     const { id } = req.params;
     const { matricula_id, turma_id, dataAula, presente } = req.body;
 
@@ -58,9 +62,10 @@ class FrequenciaController {
     });
   }
 
-  // #swagger.tags = ['Frequencia']
-  // #swagger.summary = 'Deletar as frequencias cadastradas'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['Frequencia']
+    // #swagger.summary = 'Deletar as frequencias cadastradas'
     const { id } = req.params;
     db.run("DELETE FROM Frequencias WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

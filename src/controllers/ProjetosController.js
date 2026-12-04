@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class ProjetosController {
-   // #swagger.tags = ['Projetos']
-  // #swagger.summary = 'Lista todos os projetos cadastrados'
+   
   static listarTodos(req, res) {
+    // #swagger.tags = ['Projetos']
+    // #swagger.summary = 'Lista todos os projetos cadastrados'
     db.all("SELECT * FROM projetos", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Projetos']
-  // #swagger.summary = 'Lista os projetos por id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Projetos']
+    // #swagger.summary = 'Lista os projetos por id'
     const { id } = req.params;
     db.get("SELECT * FROM projetos WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class ProjetosController {
     });
   }
 
-  // #swagger.tags = ['Projetos']
-  // #swagger.summary = 'Salvar projetos cadastrados'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Projetos']
+    // #swagger.summary = 'Salvar projetos cadastrados'
     const { nome, estudante_id, dataMatricula, cargaHoraria, curso_id} = req.body;
     if (!nome || !estudante_id) {
       return res.status(400).json({ erro: "Nome e estudante_id são obrigatórios." });
@@ -45,9 +48,10 @@ class ProjetosController {
     });
   }
 
-  // #swagger.tags = ['Projetos']
-  // #swagger.summary = 'Editar os projetos cadastrados'
+  
   static editar(req, res) {
+    // #swagger.tags = ['Projetos']
+    // #swagger.summary = 'Editar os projetos cadastrados'
     const { id } = req.params;
     const { nome, estudante_id, dataMatricula, cargaHoraria, curso_id } = req.body;
 
@@ -59,9 +63,10 @@ class ProjetosController {
     });
   }
 
-  // #swagger.tags = ['Projetos']
-  // #swagger.summary = 'Deletar os projetos cadastrados'
+
   static deletar(req, res) {
+      // #swagger.tags = ['Projetos']
+      // #swagger.summary = 'Deletar os projetos cadastrados'
     const { id } = req.params;
     db.run("DELETE FROM projetos WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

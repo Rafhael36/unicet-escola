@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class NotaController {
-   // #swagger.tags = ['Notas']
-   // #swagger.summary = 'Lista todas as notas cadastradas'
+   
   static listarTodos(req, res) {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Lista todas as notas cadastradas'
     db.all("SELECT * FROM notas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-   // #swagger.tags = ['Notas']
-   // #swagger.summary = 'Lista por id de todas as notas cadastradas'
+   
   static listarPorId(req, res) {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Lista por id de todas as notas cadastradas'
     const { id } = req.params;
     db.get("SELECT * FROM notas WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class NotaController {
     });
   }
 
-   // #swagger.tags = ['Notas']
-   // #swagger.summary = 'Salvar a lista de todas as notas cadastradas'
+   
   static salvar(req, res) {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Salvar a lista de todas as notas cadastradas'
     const { matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento } = req.body;
     if (!matricula_id || !disciplina_id) {
       return res.status(400).json({ erro: "Nome e disciplina_id são obrigatórios." });
@@ -45,9 +48,10 @@ class NotaController {
     });
   }
 
-   // #swagger.tags = ['Notas']
-   // #swagger.summary = 'Editar a lista de todas as notas cadastradas'
+   
   static editar(req, res) {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Editar a lista de todas as notas cadastradas'
     const { id } = req.params;
     const { matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento } = req.body;
 
@@ -59,9 +63,10 @@ class NotaController {
     });
   }
 
-   // #swagger.tags = ['Notas']
-   // #swagger.summary = 'Deletar a lista de todas as notas cadastradas'
+   
   static deletar(req, res) {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Deletar a lista de todas as notas cadastradas'
     const { id } = req.params;
     db.run("DELETE FROM notas WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

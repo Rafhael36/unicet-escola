@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class EstudanteController {
-  // #swagger.tags = ['Estudante']
-  // #swagger.summary = 'Lista todos os estudantes cadastrados'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['Estudante']
+    // #swagger.summary = 'Lista todos os estudantes cadastrados'
     db.all("SELECT * FROM estudantes", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Estudante']
-  // #swagger.summary = 'Lista por id de todos os estudantes cadastrados'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Estudante']
+    // #swagger.summary = 'Lista por id de todos os estudantes cadastrados'
     const { id } = req.params;
     db.get("SELECT * FROM estudantes WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class EstudanteController {
     });
   }
 
-  // #swagger.tags = ['Estudante']
-  // #swagger.summary = 'Salvar a lista de todos os estudantes cadastrados'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Estudante']
+    // #swagger.summary = 'Salvar a lista de todos os estudantes cadastrados'
     const { nome, dataNascimento, telefone } = req.body;
     if (!nome || !dataNascimento) {
       return res.status(400).json({ erro: "Nome e dataNascimento são obrigatórios." });
@@ -43,9 +46,10 @@ class EstudanteController {
     });
   }
 
-  // #swagger.tags = ['Estudante']
-  // #swagger.summary = 'Editar a lista de todos os estudantes cadastrados'
+ 
   static editar(req, res) {
+    // #swagger.tags = ['Estudante']
+    // #swagger.summary = 'Editar a lista de todos os estudantes cadastrados'
     const { id } = req.params;
     const { nome, dataNascimento, telefone } = req.body;
 
@@ -57,9 +61,10 @@ class EstudanteController {
     });
   }
 
-  // #swagger.tags = ['Estudante']
-  // #swagger.summary = 'Deletar a lista de todos os estudantes cadastrados'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['Estudante']
+    // #swagger.summary = 'Deletar a lista de todos os estudantes cadastrados'
     const { id } = req.params;
     db.run("DELETE FROM estudantes WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class DisciplinaController {
-  // #swagger.tags = ['Disciplina']
-  // #swagger.summary = 'Lista de todas as disciplinas cadastradas'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['Disciplina']
+    // #swagger.summary = 'Lista de todas as disciplinas cadastradas'
     db.all("SELECT * FROM disciplina", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Disciplina']
-  // #swagger.summary = 'Lista de id todas as disciplinas cadastradas'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Disciplina']
+    // #swagger.summary = 'Lista de id todas as disciplinas cadastradas'
     const { id } = req.params;
     db.get("SELECT * FROM disciplina WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class DisciplinaController {
     });
   }
 
-  // #swagger.tags = ['Disciplina']
-  // #swagger.summary = 'Salvar a lista de todas as disciplinas cadastradas'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Disciplina']
+    // #swagger.summary = 'Salvar a lista de todas as disciplinas cadastradas'
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
     if (!nome || !codigo) {
       return res.status(400).json({ erro: "Nome e codigo são obrigatórios." });
@@ -44,9 +47,10 @@ class DisciplinaController {
     });
   }
 
-  // #swagger.tags = ['Disciplina']
-  // #swagger.summary = 'Editar a lista de todas as disciplinas cadastradas'
+  
   static editar(req, res) {
+    // #swagger.tags = ['Disciplina']
+    // #swagger.summary = 'Editar a lista de todas as disciplinas cadastradas'
     const { id } = req.params;
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
 
@@ -58,9 +62,10 @@ class DisciplinaController {
     });
   }
 
-  // #swagger.tags = ['Disciplina']
-  // #swagger.summary = 'Deletar a lista de todas as disciplinas cadastradas'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['Disciplina']
+    // #swagger.summary = 'Deletar a lista de todas as disciplinas cadastradas'
     const { id } = req.params;
     db.run("DELETE FROM disciplina WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

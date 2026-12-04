@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class CursoController {
-   // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Lista todos os cursos cadastrados'
+  
   static listarTodos(req, res) {
+     // #swagger.tags = ['Curso']
+     // #swagger.summary = 'Lista todos os cursos cadastrados'
     db.all("SELECT * FROM cursos", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Lista o curso por id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Curso']
+    // #swagger.summary = 'Lista o curso por id'
     const { id } = req.params;
     db.get("SELECT * FROM cursos WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class CursoController {
     });
   }
 
-  // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Salvar cursos cadastrados'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Curso']
+    // #swagger.summary = 'Salvar cursos cadastrados'
     const { nome, cargaHoraria, turno } = req.body;
     if (!nome || !cargaHoraria) {
       return res.status(400).json({ erro: "Nome e cargaHoraria são obrigatórios." });
@@ -43,9 +46,10 @@ class CursoController {
     });
   }
 
-  // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Editar os cursos cadastrados'
+  
   static editar(req, res) {
+    // #swagger.tags = ['Curso']
+    // #swagger.summary = 'Editar os cursos cadastrados'
     const { id } = req.params;
     const { nome, cargaHoraria, turno } = req.body;
 
@@ -57,9 +61,10 @@ class CursoController {
     });
   }
 
-  // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Deletar os cursos cadastrados'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['Curso']
+    // #swagger.summary = 'Deletar os cursos cadastrados'
     const { id } = req.params;
     db.run("DELETE FROM cursos WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });

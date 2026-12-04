@@ -1,18 +1,20 @@
 const db = require('../database/db');
 
 class TurmaController {
-   // #swagger.tags = ['Turma']
-  // #swagger.summary = 'Lista todas as Turmas cadastradas'
+   
   static listarTodos(req, res) {
+    // #swagger.tags = ['Turma']
+    // #swagger.summary = 'Lista todas as Turmas cadastradas'
     db.all("SELECT * FROM Turmas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // #swagger.tags = ['Turma']
-  // #swagger.summary = 'Lista a turma por id'
+  
   static listarPorId(req, res) {
+    // #swagger.tags = ['Turma']
+    // #swagger.summary = 'Lista a turma por id'
     const { id } = req.params;
     db.get("SELECT * FROM Turmas WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,9 +23,10 @@ class TurmaController {
     });
   }
 
-  // #swagger.tags = ['Turma']
-  // #swagger.summary = 'Salvar turmas cadastradas'
+  
   static salvar(req, res) {
+    // #swagger.tags = ['Turma']
+    // #swagger.summary = 'Salvar turmas cadastradas'
     const { codigoTurma, semestre, horario, disciplina_id, professor_id } = req.body;
     if (!codigoTurma || !semestre) {
       return res.status(400).json({ erro: "codigoTurma e semestre são obrigatórios." });
@@ -45,9 +48,10 @@ class TurmaController {
     });
   }
 
-  // #swagger.tags = ['Turma']
-  // #swagger.summary = 'Editar as turmas cadastradas'
+  
   static editar(req, res) {
+    // #swagger.tags = ['Turma']
+    // #swagger.summary = 'Editar as turmas cadastradas'
     const { id } = req.params;
     const { codigoTurma, semestre, horario, disciplina_id, professor_id } = req.body;
 
@@ -59,9 +63,10 @@ class TurmaController {
     });
   }
 
-  // #swagger.tags = ['Turma']
-  // #swagger.summary = 'Deletar as turmas cadastradas'
+  
   static deletar(req, res) {
+    // #swagger.tags = ['Turma']
+    // #swagger.summary = 'Deletar as turmas cadastradas'
     const { id } = req.params;
     db.run("DELETE FROM Turmas WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });
