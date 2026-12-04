@@ -98,7 +98,17 @@ db.serialize(() => {
       FOREIGN KEY (turma_id) REFERENCES turmas(id)
     )
   `);
-
+  
+db.run(`
+    CREATE TABLE IF NOT EXISTS projetos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome TEXT NOT NULL,
+      estudante_id INTEGER NOT NULL,
+      dataMatricula TEXT NOT NULL,
+      cargaHoraria INTEGER,
+      curso_id INTEGER
+    )
+  `);
 
 
 

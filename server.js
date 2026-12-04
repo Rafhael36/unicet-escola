@@ -10,6 +10,7 @@ const professorRoutes = require('./src/routes/professorRoutes');
 const notaRoutes = require('./src/routes/notaRoutes');
 const turmaRoutes = require('./src/routes/turmaRoutes');
 const frequenciaRoutes = require('./src/routes/frequenciaRoutes');
+const projetosRoutes = require('./src/routes/projetosRoutes');
 
 const app = express();
 const PORT = 3000;
@@ -26,6 +27,7 @@ app.use('/professores', professorRoutes);
 app.use('/notas', notaRoutes);
 app.use('/turmas', turmaRoutes);
 app.use('/frequencias', frequenciaRoutes);
+app.use('/projetos', projetosRoutes);
 
 app.listen(PORT, () =>{
     console.log(`Servidor rodando em http://localhost:${PORT}`);
